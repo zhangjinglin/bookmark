@@ -189,8 +189,9 @@ function renderCategoryTree() {
   const byParent = buildCategoryTree();
   let html = '';
 
+  // 仅「全部」吸顶；「无分类」与常规分类一起滚动，避免多个 top:0 的 sticky 节点重叠遮挡
   html += treeNodeHtml(null, '全部', getCategoryCount(null), '', 0, 'sticky');
-  html += treeNodeHtml(NO_CATEGORY, '无分类', getCategoryCount(NO_CATEGORY), '', 0, 'sticky');
+  html += treeNodeHtml(NO_CATEGORY, '无分类', getCategoryCount(NO_CATEGORY), '', 0);
   html += renderTreeLevel(byParent, null, 0);
 
   treeEl.innerHTML = html;
